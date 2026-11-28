@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APKHAVEN Admin Dashboard</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header class="admin-header">
+  <a href="index.html" class="logo">APK<span>HAVEN</span></a>
+  <span>ADMIN PANEL</span>
+</header>
+
+<div class="dashboard">
+  <aside class="sidebar">
+    <h3>Management</h3>
+    <a href="#overview">Dashboard</a>
+    <a href="#upload">Upload APK</a>
+    <a href="#applications">Applications</a>
+    <a href="#settings">Settings</a>
+    <a href="index.html">Visit Website</a>
+  </aside>
+
+  <main class="main-content">
+
+    <section id="overview">
+      <h1>Dashboard</h1>
+      <p class="subtitle">Welcome to APKHAVEN administration.</p>
+
+      <div class="stats">
+        <div class="stat-card">
+          <span>Total Applications</span>
+          <h2 id="totalApps">0</h2>
+        </div>
+        <div class="stat-card">
+          <span>Total Downloads</span>
+          <h2 id="totalDownloads">0</h2>
+        </div>
+        <div class="stat-card">
+          <span>Published Apps</span>
+          <h2 id="publishedApps">0</h2>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="upload">
+      <h2>Upload New APK</h2>
+      <p>Add an application to your marketplace.</p>
+
+      <form id="uploadForm">
+        <label>Application Name</label>
+        <input type="text" id="appName" required
+          placeholder="Enter application name">
+
+        <label>Category</label>
+        <select id="appCategory" required>
+          <option value="">Select category</option>
+          <option>Tools</option>
+          <option>Games</option>
+          <option>Social</option>
+          <option>Education</option>
+          <option>Entertainment</option>
+        </select>
+
+        <label>Application Version</label>
+        <input type="text" id="appVersion" required
+          placeholder="e.g. 1.0.0">
+
+        <label>Application Description</label>
+        <textarea id="appDescription" required
+          placeholder="Describe this application"></textarea>
+
+        <label>Application Icon</label>
+        <input type="file" id="appIcon" accept="image/png,image/jpeg,image/webp" required>
+
+        <label>APK File</label>
+        <input type="file" id="apkFile" accept=".apk,application/vnd.android.package-archive" required>
+
+        <button type="submit" id="publishBtn">Save Application</button>
+      </form>
+
+      <p id="uploadMessage"></p>
+    </section>
+
+    <section class="panel" id="applications">
+      <h2>Manage Applications</h2>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Application</th>
+              <th>Version</th>
+              <th>Category</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminAppList"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="settings">
+      <h2>Platform Settings</h2>
+      <p>Platform: APKHAVEN</p>
+      <p>Monetization: Monetag (integration pending)</p>
+      <p>Download policy: Advertisement required before every download</p>
+    </section>
+
+  </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
